@@ -27,6 +27,9 @@ export interface Graduate {
   has_good_moral: boolean;
   has_shs_certificate: boolean;
   documents_notes?: string;
+  // Current Employment
+  current_job_title?: string;
+  current_job_company?: string;
 }
 
 interface GraduateContextType {
@@ -59,6 +62,9 @@ export function GraduateProvider({ children }: { children: ReactNode }) {
           has_good_moral: grad.has_good_moral ?? false,
           has_shs_certificate: grad.has_shs_certificate ?? false,
           documents_notes: grad.documents_notes || undefined,
+          // Current Employment (with defaults if missing)
+          current_job_title: grad.current_job_title || undefined,
+          current_job_company: grad.current_job_company || undefined,
         }));
       } catch (e) {
         console.error('Error parsing stored graduates:', e);
@@ -94,6 +100,9 @@ export function GraduateProvider({ children }: { children: ReactNode }) {
         has_good_moral: true,
         has_shs_certificate: true,
         documents_notes: 'All documents are in order.',
+        // Current Employment
+        current_job_title: 'Software Engineer',
+        current_job_company: 'Accenture Philippines',
       },
       {
         id: '2',
